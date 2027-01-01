@@ -1,4 +1,4 @@
-FROM rust:1.100.1-slim-trixie AS build
+FROM rust:1.101.0-slim-trixie AS build
 WORKDIR /app
 COPY . .
 # The caches make the next build fast. They are not part of the image, so the program is copied out of them.
