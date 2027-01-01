@@ -2,6 +2,7 @@
 
 pub mod help;
 pub mod info;
+pub mod logs;
 
 use kido::client::ClientBuilder;
 use kido::model::ApplicationCommand;
@@ -31,12 +32,14 @@ macro_rules! commands {
 }
 
 commands! {
+    "Server setup", "Logging, welcome messages and roles for new members":
+        logs::Logs;
     "Info", "About people, this server and the bot":
         help::Help, info::Ping, info::About, info::UserInfo, info::UserInfoMenu, info::ServerInfo, info::Avatar;
 }
 
 /// Adds every feature but the developer console.
 pub fn install(bot: ClientBuilder<App>) -> ClientBuilder<App> {
-    let features = [help::install];
+    let features = [help::install, logs::install];
     features.into_iter().fold(add_commands(bot), |bot, install| install(bot))
 }
