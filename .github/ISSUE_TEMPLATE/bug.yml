@@ -1,0 +1,33 @@
+name: Bug
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be reproduced?
+      placeholder: |
+        1. Run /ticket setup with …
+        2. Press …
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: What the bot printed at that time. Leave out your token.
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Version of SkyBot, and how you run it
+      description: "`/about` shows the version."
+      placeholder: 1.0.0, Docker on Ubuntu 24.04
+    validations:
+      required: true
