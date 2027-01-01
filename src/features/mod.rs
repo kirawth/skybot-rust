@@ -9,6 +9,7 @@ pub mod logs;
 pub mod moderation;
 pub mod posts;
 pub mod reminders;
+pub mod settings;
 pub mod tickets;
 pub mod transcript;
 pub mod welcome;
@@ -46,7 +47,7 @@ commands! {
     "Tickets", "Private channels between members and staff":
         tickets::TicketCommand;
     "Server setup", "Logging, welcome messages and roles for new members":
-        logs::Logs, welcome::Welcome, autoroles::Autorole;
+        settings::Settings, logs::Logs, welcome::Welcome, autoroles::Autorole;
     "Utility", "Reminders, polls and posts":
         reminders::Remind, afk::SetAfk, posts::StartPoll, posts::PostEmbed, posts::Say;
     "Info", "About people, this server and the bot":
