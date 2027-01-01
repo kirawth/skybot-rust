@@ -1,0 +1,51 @@
+[package]
+name = "skybot"
+description = "A self-hosted Discord bot for moderation, logging, tickets and everyday server tasks"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.94"
+license = "MIT"
+repository = "https://github.com/kirawth/skybot-rust"
+authors = ["Hasibur Rahman (https://h4sib.pro)"]
+publish = false
+
+[dependencies]
+dotenvy = "0.15"
+gyo = "3.0"
+kido = "3.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sqlx = { version = "0.9", default-features = false, features = [
+  "json",
+  "macros",
+  "migrate",
+  "postgres",
+  "runtime-tokio",
+  "time",
+  "tls-rustls-ring-webpki",
+] }
+thiserror = "2.0"
+time = "0.3"
+tokio = { version = "1.44", features = ["macros", "rt-multi-thread", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+# The stand-in for Discord that Kido's own tests use. It is not on crates.io.
+kido-test = { git = "https://github.com/kirawth/kido", tag = "v3.0.0" }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+indexing_slicing = "warn"
+panic = "warn"
+todo = "warn"
+unwrap_used = "warn"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+lto = "thin"
+strip = true
