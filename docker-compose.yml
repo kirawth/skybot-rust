@@ -1,0 +1,28 @@
+services:
+  skybot:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://skybot:skybot@database/skybot
+    depends_on:
+      database:
+        condition: service_healthy
+    # Not "unless-stopped", which would undo the shutdown command.
+    restart: on-failure
+
+  database:
+    image: postgres:18-alpine
+    # Only the bot can reach it, because no port is published.
+    environment:
+      POSTGRES_USER: skybot
+      POSTGRES_PASSWORD: skybot
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready --username skybot
+      interval: 2s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  database:

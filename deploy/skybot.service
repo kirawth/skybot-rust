@@ -1,0 +1,18 @@
+[Unit]
+Description=SkyBot, a Discord bot
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+ExecStart=/opt/skybot/skybot
+EnvironmentFile=/opt/skybot/.env
+Restart=on-failure
+RestartSec=10
+DynamicUser=yes
+NoNewPrivileges=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
