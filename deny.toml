@@ -1,0 +1,20 @@
+[advisories]
+yanked = "deny"
+
+[licenses]
+allow = ["Apache-2.0", "BSD-3-Clause", "CDLA-Permissive-2.0", "ISC", "MIT", "Unicode-3.0", "Zlib"]
+# Used by gyo's scripts, and fine to depend on unchanged.
+exceptions = [
+  { crate = "smartstring", allow = ["MPL-2.0"] },
+  { crate = "tiny-keccak", allow = ["CC0-1.0"] },
+]
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+# Only for the tests.
+allow-git = ["https://github.com/kirawth/kido"]

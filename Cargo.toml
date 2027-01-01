@@ -32,7 +32,7 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 [dev-dependencies]
 # The stand-in for Discord that Kido's own tests use. It is not on crates.io.
-kido-test = { git = "https://github.com/kirawth/kido", tag = "v3.0.0" }
+kido-test = { version = "3.0", git = "https://github.com/kirawth/kido", tag = "v3.0.0" }
 
 [lints.rust]
 unsafe_code = "forbid"
