@@ -3,6 +3,7 @@
 pub mod afk;
 pub mod autoroles;
 pub mod cases;
+pub mod console;
 pub mod help;
 pub mod info;
 pub mod logs;
@@ -43,7 +44,8 @@ macro_rules! commands {
 
 commands! {
     "Moderation", "Keep order, with a numbered case for everything you do":
-        moderation::Ban, moderation::Unban, moderation::Kick, moderation::TimeOut, moderation::EndTimeOut, moderation::Warn, cases::Warnings, cases::Cases, moderation::Purge;
+        moderation::Ban, moderation::Unban, moderation::Kick, moderation::TimeOut, moderation::EndTimeOut,
+        moderation::Warn, cases::Warnings, cases::Cases, moderation::Purge;
     "Tickets", "Private channels between members and staff":
         tickets::TicketCommand;
     "Server setup", "Logging, welcome messages and roles for new members":

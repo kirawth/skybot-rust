@@ -44,6 +44,7 @@ pub fn build(config: &Config, database: Database) -> ClientBuilder<App> {
         .keep::<GuildName>(Policy::new())
         // Deleted roles stay, because the log wants their names.
         .keep::<RoleName>(Policy::new().limit(REMEMBERED_ROLES).keep_deleted());
+    let pool = database.pool().clone();
     let bot = Client::builder(&*config.token)
         .state(App::new(database))
         .intents(Intents::MESSAGE_CONTENT)
@@ -53,5 +54,5 @@ pub fn build(config: &Config, database: Database) -> ClientBuilder<App> {
         Some(guild) => bot.dev_guild(guild),
         None => bot,
     };
-    features::install(bot)
+    features::console::install(features::install(bot), config, pool)
 }
