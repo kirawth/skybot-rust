@@ -1,11 +1,14 @@
 //! What the bot can do, one file per feature. A feature keeps its commands, buttons and events together.
 
+pub mod afk;
 pub mod autoroles;
 pub mod cases;
 pub mod help;
 pub mod info;
 pub mod logs;
 pub mod moderation;
+pub mod posts;
+pub mod reminders;
 pub mod tickets;
 pub mod transcript;
 pub mod welcome;
@@ -44,13 +47,23 @@ commands! {
         tickets::TicketCommand;
     "Server setup", "Logging, welcome messages and roles for new members":
         logs::Logs, welcome::Welcome, autoroles::Autorole;
+    "Utility", "Reminders, polls and posts":
+        reminders::Remind, afk::SetAfk, posts::StartPoll, posts::PostEmbed, posts::Say;
     "Info", "About people, this server and the bot":
         help::Help, info::Ping, info::About, info::UserInfo, info::UserInfoMenu, info::ServerInfo, info::Avatar;
 }
 
 /// Adds every feature but the developer console.
 pub fn install(bot: ClientBuilder<App>) -> ClientBuilder<App> {
-    let features =
-        [autoroles::install, cases::install, help::install, logs::install, tickets::install, welcome::install];
+    let features = [
+        afk::install,
+        autoroles::install,
+        cases::install,
+        help::install,
+        logs::install,
+        reminders::install,
+        tickets::install,
+        welcome::install,
+    ];
     features.into_iter().fold(add_commands(bot), |bot, install| install(bot))
 }
