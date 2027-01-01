@@ -1,5 +1,6 @@
 //! What the bot can do, one file per feature. A feature keeps its commands, buttons and events together.
 
+pub mod autoroles;
 pub mod cases;
 pub mod help;
 pub mod info;
@@ -7,6 +8,7 @@ pub mod logs;
 pub mod moderation;
 pub mod tickets;
 pub mod transcript;
+pub mod welcome;
 
 use kido::client::ClientBuilder;
 use kido::model::ApplicationCommand;
@@ -41,13 +43,14 @@ commands! {
     "Tickets", "Private channels between members and staff":
         tickets::TicketCommand;
     "Server setup", "Logging, welcome messages and roles for new members":
-        logs::Logs;
+        logs::Logs, welcome::Welcome, autoroles::Autorole;
     "Info", "About people, this server and the bot":
         help::Help, info::Ping, info::About, info::UserInfo, info::UserInfoMenu, info::ServerInfo, info::Avatar;
 }
 
 /// Adds every feature but the developer console.
 pub fn install(bot: ClientBuilder<App>) -> ClientBuilder<App> {
-    let features = [cases::install, help::install, logs::install, tickets::install];
+    let features =
+        [autoroles::install, cases::install, help::install, logs::install, tickets::install, welcome::install];
     features.into_iter().fold(add_commands(bot), |bot, install| install(bot))
 }
