@@ -6,6 +6,7 @@ pub mod db;
 pub mod duration;
 pub mod error;
 pub mod features;
+pub mod jobs;
 pub mod permissions;
 pub mod ui;
 
@@ -28,7 +29,11 @@ pub async fn run(config: Config) -> kido::Result {
 
     let bot = build(&config, database.clone()).start().await?;
     tracing::info!("SkyBot is online");
+    let jobs = tokio::spawn(jobs::run(bot.client().clone()));
     let result = bot.run().await;
+
+    // The jobs end with the bot. Waiting for them keeps a reminder from being sent without being marked.
+    jobs.await?;
     database.pool().close().await;
     Ok(result?)
 }
