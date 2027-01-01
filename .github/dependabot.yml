@@ -11,6 +11,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # Changed by hand, together with rust-toolchain.toml.
+      - dependency-name: rust
   - package-ecosystem: github-actions
     directory: /
     schedule:
