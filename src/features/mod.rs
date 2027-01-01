@@ -5,6 +5,8 @@ pub mod help;
 pub mod info;
 pub mod logs;
 pub mod moderation;
+pub mod tickets;
+pub mod transcript;
 
 use kido::client::ClientBuilder;
 use kido::model::ApplicationCommand;
@@ -36,6 +38,8 @@ macro_rules! commands {
 commands! {
     "Moderation", "Keep order, with a numbered case for everything you do":
         moderation::Ban, moderation::Unban, moderation::Kick, moderation::TimeOut, moderation::EndTimeOut, moderation::Warn, cases::Warnings, cases::Cases, moderation::Purge;
+    "Tickets", "Private channels between members and staff":
+        tickets::TicketCommand;
     "Server setup", "Logging, welcome messages and roles for new members":
         logs::Logs;
     "Info", "About people, this server and the bot":
@@ -44,6 +48,6 @@ commands! {
 
 /// Adds every feature but the developer console.
 pub fn install(bot: ClientBuilder<App>) -> ClientBuilder<App> {
-    let features = [cases::install, help::install, logs::install];
+    let features = [cases::install, help::install, logs::install, tickets::install];
     features.into_iter().fold(add_commands(bot), |bot, install| install(bot))
 }
